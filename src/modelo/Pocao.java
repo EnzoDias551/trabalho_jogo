@@ -2,20 +2,31 @@ package modelo;
 
 import java.io.Serializable;
 
+/**
+ * Poção de cura que restaura vida respeitando o limite máximo do personagem.
+ */
 public class Pocao implements Serializable {
     private static final long serialVersionUID = 1L;
-    private int quantidadeCura;
+    private final int quantidadeCura;
 
     public Pocao(int quantidadeCura) {
-        if (quantidadeCura <= 0) throw new IllegalArgumentException("A cura deve ser positiva.");
+        if (quantidadeCura <= 0) {
+            throw new IllegalArgumentException("A cura deve ser positiva.");
+        }
         this.quantidadeCura = quantidadeCura;
     }
 
-    public void usar(Personagem personagem) {
-        int antes = personagem.getVida();
-        personagem.restaurarVida(quantidadeCura);
-        System.out.println("Poção utilizada. Vida recuperada: " + (personagem.getVida() - antes));
+    /**
+     * Aplica a cura no personagem e retorna a quantidade efetivamente recuperada.
+     */
+    public int usar(Personagem personagem) {
+        if (personagem == null) {
+            throw new IllegalArgumentException("Personagem inválido.");
+        }
+        return personagem.restaurarVida(quantidadeCura);
     }
 
-    public int getQuantidadeCura() { return quantidadeCura; }
+    public int getQuantidadeCura() {
+        return quantidadeCura;
+    }
 }
