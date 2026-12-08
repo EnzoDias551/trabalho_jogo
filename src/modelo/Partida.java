@@ -44,12 +44,8 @@ public class Partida implements Serializable {
     }
 
     private void criarInimigo() {
-        if (encontroAtual == 1) {
-            inimigoAtual = new Goblin();
-        } else if (encontroAtual == 2) {
-            inimigoAtual = new Orc();
-        } else if (encontroAtual == 3) {
-            inimigoAtual = new Necromante();
+        if (encontroAtual <= 3) {
+            inimigoAtual = sortearInimigo();
         } else {
             inimigoAtual = null;
             finalizada = true;
@@ -57,6 +53,21 @@ public class Partida implements Serializable {
             calcularPontuacaoFinal();
         }
     }
+    
+	private Inimigo sortearInimigo() {
+			int sorteio = (int) (Math.random() * 3);
+
+			switch (sorteio) {
+			case 0:
+				return new Goblin();
+			case 1:
+				return new Orc();
+			case 2:
+				return new Necromante();
+			default:
+				return new Goblin();
+			}
+	}
 
     /**
      * Executa uma ação do jogador e, se o inimigo continuar vivo, a ação automática do inimigo.
