@@ -1,4 +1,5 @@
 Guardiões da Relíquia
+---
 Projeto desenvolvido em Java com interface gráfica em Java Swing, aplicando conceitos de Programação Orientada a Objetos (POO), tratamento de exceções de domínio, persistência local em arquivos e testes automatizados com JUnit 5.
 ---
 1. Visão Geral e Arquitetura
